@@ -1,0 +1,25 @@
+{
+  "name": "caresync",
+  "version": "1.0.0",
+  "description": "CareSync - A Unified Personal Healthcare Management Platform (Chitkara University BEE-II)",
+  "scripts": {
+    "start": "node backend/server.js",
+    "server": "npm --prefix backend run dev",
+    "client": "npm --prefix frontend run dev",
+    "dev": "npx concurrently \"npm --prefix backend start\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix frontend run build",
+    "seed": "npm --prefix backend run seed",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install"
+  },
+  "keywords": [
+    "healthcare",
+    "react",
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "full-stack"
+  ],
+  "author": "Harshita Jain, Diksha, Molly, Yashika",
+  "license": "ISC"
+}

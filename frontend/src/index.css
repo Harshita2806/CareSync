@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================================================= */
+/* 1. NEUTRAL / GENERAL HEALTH THEME (Image 1 - Public Main Dashboard & Admin)*/
+/* ========================================================================= */
+:root,
+:root[data-portal='neutral'] {
+  --bg-page: #f7f8f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef2ec;
+  --bg-alt: #f0eff4;
+  --border-soft: #dde3dc;
+  --text-main: #1d241f;
+  --text-muted: #5a665d;
+  --accent: #4b6b4f;
+  --accent-hover: #38533c;
+  --accent-soft: #e3ece4;
+  --accent-ink: #324a35;
+  --accent-shadow: rgba(75, 107, 79, 0.22);
+}
+
+.dark[data-portal='neutral'],
+.dark {
+  --bg-page: #0f1411;
+  --bg-surface: #18201b;
+  --bg-subtle: #202b24;
+  --bg-alt: #1c2420;
+  --border-soft: #2c3a31;
+  --text-main: #f3f6f3;
+  --text-muted: #b0beb3;
+  --accent: #7aa880;
+  --accent-hover: #64936a;
+  --accent-soft: #243528;
+  --accent-ink: #c7e2ca;
+  --accent-shadow: rgba(0, 0, 0, 0.45);
+}
+
+/* ========================================================================= */
+/* 2. FEMALE DASHBOARD THEME (Image 2 - Blush Rose, Cream & Rosewood)        */
+/* ========================================================================= */
+:root[data-portal='female'] {
+  --bg-page: #fbf6f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f7eae8;
+  --bg-alt: #fdf3f1;
+  --border-soft: #eed5d6;
+  --text-main: #4a2c2e;
+  --text-muted: #7f5a5d;
+  --accent: #d48c93;
+  --accent-hover: #b86c74;
+  --accent-soft: #f7e2e4;
+  --accent-ink: #7d3c43;
+  --accent-shadow: rgba(212, 140, 147, 0.28);
+}
+
+.dark[data-portal='female'] {
+  --bg-page: #170d10;
+  --bg-surface: #231418;
+  --bg-subtle: #2e1a20;
+  --bg-alt: #28161b;
+  --border-soft: #472930;
+  --text-main: #fbf3f3;
+  --text-muted: #d6b6b9;
+  --accent: #df9aa2;
+  --accent-hover: #c97f88;
+  --accent-soft: #381f26;
+  --accent-ink: #f8d2d6;
+  --accent-shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================================================= */
+/* 3. MALE DASHBOARD THEME (Image 3 - Crisp Ice Blue, Steel Blue & Slate)    */
+/* ========================================================================= */
+:root[data-portal='male'] {
+  --bg-page: #f3f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e7eff8;
+  --bg-alt: #edf4fb;
+  --border-soft: #d2e0ee;
+  --text-main: #16283a;
+  --text-muted: #526a82;
+  --accent: #326799;
+  --accent-hover: #244f78;
+  --accent-soft: #dfecf8;
+  --accent-ink: #1e4b75;
+  --accent-shadow: rgba(50, 103, 153, 0.25);
+}
+
+.dark[data-portal='male'] {
+  --bg-page: #0c141e;
+  --bg-surface: #13202f;
+  --bg-subtle: #1a2c40;
+  --bg-alt: #162536;
+  --border-soft: #263e59;
+  --text-main: #f0f6fc;
+  --text-muted: #a6bdd4;
+  --accent: #63a0d8;
+  --accent-hover: #4b89c4;
+  --accent-soft: #1c324a;
+  --accent-ink: #c6e1fa;
+  --accent-shadow: rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    letter-spacing: -0.01em;
+  }
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: 'Poppins', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-soft);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Shared Semantic Utility Classes */
+.cs-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px var(--accent-shadow);
+  border-color: var(--accent);
+}
+
+.cs-btn {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-radius: 9999px;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cs-btn:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.03);
+}
+.cs-btn:active {
+  transform: scale(0.97);
+}
+
+/* Shine sliding effect for primary buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  left: 140%;
+}
+
+.cs-input {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cs-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Pause marquee on hover */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
