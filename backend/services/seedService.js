@@ -7,6 +7,73 @@ const MedicalRecord = require('../models/MedicalRecord');
 const NutritionLog = require('../models/NutritionLog');
 const HealthGoal = require('../models/HealthGoal');
 
+const ensureDemoAccounts = async () => {
+  const existingFemale = await User.findOne({ email: 'patient@caresync.com' });
+  if (!existingFemale) {
+    const fUser = await User.create({
+      name: 'Harshita Jain',
+      email: 'patient@caresync.com',
+      password: 'password123',
+      role: 'patient',
+      phone: '+91 98765 43210',
+      dateOfBirth: new Date('2003-08-15'),
+      gender: 'Female',
+      bloodGroup: 'B+',
+      height: 168,
+      weight: 62,
+      allergies: ['Penicillin', 'Peanuts'],
+      chronicConditions: ['Mild Asthma'],
+      emergencyContact: { name: 'Sunita Jain', phone: '+91 98765 11111', relation: 'Mother' }
+    });
+    await WellnessLog.create({
+      userId: fUser._id,
+      date: new Date(),
+      weight: 62,
+      sleepHours: 7.8,
+      sleepQuality: 'Excellent',
+      waterIntakeMl: 2500,
+      steps: 8666,
+      activeMinutes: 45,
+      caloriesBurned: 420,
+      mood: 'Energetic',
+      bloodPressure: { systolic: 118, diastolic: 78 },
+      heartRate: 74,
+      notes: 'Productive day, hydrated well.'
+    });
+  }
+
+  const existingMale = await User.findOne({ email: 'male@caresync.com' });
+  if (!existingMale) {
+    const mUser = await User.create({
+      name: 'Aarav Mehta',
+      email: 'male@caresync.com',
+      password: 'password123',
+      role: 'patient',
+      phone: '+91 98100 54321',
+      dateOfBirth: new Date('2001-05-12'),
+      gender: 'Male',
+      bloodGroup: 'O+',
+      height: 178,
+      weight: 74
+    });
+    await WellnessLog.create({
+      userId: mUser._id,
+      date: new Date(),
+      weight: 74,
+      sleepHours: 7.6,
+      sleepQuality: 'Excellent',
+      waterIntakeMl: 2750,
+      steps: 9466,
+      activeMinutes: 50,
+      caloriesBurned: 480,
+      mood: 'Energetic',
+      bloodPressure: { systolic: 120, diastolic: 80 },
+      heartRate: 68,
+      notes: 'Strength training & cardio.'
+    });
+  }
+};
+
 const seedData = async () => {
   try {
     if (!global.isUsingRealMongo) {
@@ -16,7 +83,8 @@ const seedData = async () => {
 
     const userCount = await User.countDocuments();
     if (userCount > 0) {
-      console.log('[Seed Service] Database already contains records. Skipping seed.');
+      await ensureDemoAccounts();
+      console.log('[Seed Service] Database already contains records. Verified demo accounts.');
       return;
     }
 
